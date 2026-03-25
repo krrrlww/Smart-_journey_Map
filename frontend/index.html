@@ -1,0 +1,3005 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>足迹寻旅·中国 | 旅行图鉴</title>
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap');
+
+    :root {
+      /* 浅色主题配色 - 雅致纸张风格 */
+      --bg-primary: #f5f1eb;
+      --bg-secondary: #faf8f5;
+      --bg-tertiary: #ebe5db;
+      --bg-card: rgba(255, 253, 250, 0.92);
+      --bg-hover: rgba(240, 235, 228, 0.95);
+
+      /* 强调色 - 朱砂红与金色 */
+      --accent: #c94a4a;
+      --accent-light: #e85a5a;
+      --accent-dark: #9a3535;
+      --gold: #b8860b;
+      --gold-light: #d4a853;
+      --gold-dark: #8b6914;
+
+      /* 文字色 */
+      --text-primary: #2c2416;
+      --text-secondary: #5c4d3c;
+      --text-tertiary: #8b7d6b;
+      --text-muted: #a69b8d;
+
+      /* 地图配色 */
+      --map-rest: #d4c9b8;
+      --map-active: #c94a4a;
+      --map-highlight: #b8860b;
+
+      /* 阴影与光效 */
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+      --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.12);
+      --shadow-glow: 0 0 30px rgba(201, 74, 74, 0.1);
+      --shadow-gold: 0 0 20px rgba(184, 134, 11, 0.15);
+
+      /* 边框 */
+      --border-subtle: rgba(0, 0, 0, 0.06);
+      --border-light: rgba(0, 0, 0, 0.1);
+      --border-accent: rgba(201, 74, 74, 0.2);
+      --border-gold: rgba(184, 134, 11, 0.3);
+
+      /* 字体 */
+      --font-display: "Noto Serif SC", "Source Han Serif SC", serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+
+      /* 间距系统 */
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+
+      /* 圆角 */
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+    }
+
+    /* 深色主题 */
+    [data-theme="dark"] {
+      --bg-primary: #0f1419;
+      --bg-secondary: #1a1f2e;
+      --bg-tertiary: #252b3d;
+      --bg-card: rgba(26, 31, 46, 0.85);
+      --bg-hover: rgba(38, 45, 64, 0.9);
+
+      /* 强调色 - 朱砂红与金色 */
+      --accent: #c94a4a;
+      --accent-light: #e85a5a;
+      --accent-dark: #9a3535;
+      --gold: #d4a853;
+      --gold-light: #e8c87a;
+      --gold-dark: #a88a3a;
+
+      /* 文字色 */
+      --text-primary: #f0f0f0;
+      --text-secondary: #a0a8b8;
+      --text-tertiary: #6b7280;
+      --text-muted: #4a5568;
+
+      /* 地图配色 */
+      --map-rest: #2d3748;
+      --map-active: #c94a4a;
+      --map-highlight: #d4a853;
+
+      /* 阴影与光效 */
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.6);
+      --shadow-glow: 0 0 40px rgba(201, 74, 74, 0.15);
+      --shadow-gold: 0 0 30px rgba(212, 168, 83, 0.2);
+
+      /* 边框 */
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --border-light: rgba(255, 255, 255, 0.1);
+      --border-accent: rgba(201, 74, 74, 0.3);
+      --border-gold: rgba(212, 168, 83, 0.4);
+    }
+
+      /* 强调色 - 朱砂红与金色 */
+      --accent: #c94a4a;
+      --accent-light: #e85a5a;
+      --accent-dark: #9a3535;
+      --gold: #d4a853;
+      --gold-light: #e8c87a;
+      --gold-dark: #a88a3a;
+
+      /* 文字色 */
+      --text-primary: #f0f0f0;
+      --text-secondary: #a0a8b8;
+      --text-tertiary: #6b7280;
+      --text-muted: #4a5568;
+
+      /* 地图配色 */
+      --map-rest: #2d3748;
+      --map-active: #c94a4a;
+      --map-highlight: #d4a853;
+
+      /* 阴影与光效 */
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.5);
+      --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.6);
+      --shadow-glow: 0 0 40px rgba(201, 74, 74, 0.15);
+      --shadow-gold: 0 0 30px rgba(212, 168, 83, 0.2);
+
+      /* 边框 */
+      --border-subtle: rgba(255, 255, 255, 0.06);
+      --border-light: rgba(255, 255, 255, 0.1);
+      --border-accent: rgba(201, 74, 74, 0.3);
+      --border-gold: rgba(212, 168, 83, 0.4);
+
+      /* 字体 */
+      --font-display: "Noto Serif SC", "Source Han Serif SC", serif;
+      --font-body: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+
+      /* 间距系统 */
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 16px;
+      --space-lg: 24px;
+      --space-xl: 32px;
+
+      /* 圆角 */
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      color: var(--text-primary);
+      background: var(--bg-primary);
+      font-family: var(--font-body);
+      overflow: hidden;
+    }
+
+    /* 动态背景 - 根据主题切换 */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 20% 30%, rgba(201, 74, 74, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(184, 134, 11, 0.04) 0%, transparent 50%),
+        linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+      z-index: 0;
+      transition: background 0.5s ease;
+    }
+
+    [data-theme="dark"] body::before {
+      background:
+        radial-gradient(ellipse at 20% 30%, rgba(201, 74, 74, 0.08) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(212, 168, 83, 0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(26, 31, 46, 1) 0%, rgba(15, 20, 25, 1) 100%);
+    }
+
+    /* 粒子效果层 */
+    .particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 50%;
+      opacity: 0;
+      animation: float 15s infinite;
+    }
+
+    [data-theme="light"] .particle {
+      background: var(--gold);
+      opacity: 0.3;
+      animation: float 20s infinite;
+    }
+
+    @keyframes float {
+      0% {
+        opacity: 0;
+        transform: translateY(100vh) scale(0);
+      }
+      10% {
+        opacity: 0.6;
+      }
+      90% {
+        opacity: 0.6;
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-100vh) scale(1);
+      }
+    }
+
+    #chinaMap {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      background: radial-gradient(ellipse at center, rgba(26, 31, 46, 0.3) 0%, transparent 70%);
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 3;
+      display: block;
+      position: fixed;
+      inset: 0;
+      padding: 0;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .panel {
+      position: fixed;
+      top: 20px;
+      bottom: 20px;
+      width: min(360px, calc(50vw - 40px));
+      max-height: calc(100vh - 40px);
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 28px;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-xl);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
+      backdrop-filter: blur(20px) saturate(180%);
+      pointer-events: auto;
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .panel:hover {
+      box-shadow: var(--shadow-lg), 0 0 60px rgba(201, 74, 74, 0.2);
+    }
+
+    .panel::before {
+      content: "";
+      position: absolute;
+      inset: 1px;
+      border-radius: var(--radius-xl);
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(212, 168, 83, 0.3), rgba(201, 74, 74, 0.2), transparent);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .left-panel {
+      left: 20px;
+      justify-content: space-between;
+    }
+
+    .companion-panel {
+      right: 20px;
+      gap: 12px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-subtle) transparent;
+    }
+
+    .companion-panel::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .companion-panel::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .companion-panel::-webkit-scrollbar-thumb {
+      border-radius: 999px;
+      background: var(--border-subtle);
+    }
+
+    .companion-panel::-webkit-scrollbar-thumb:hover {
+      background: var(--border-light);
+    }
+
+    .center-stage {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .map-note {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      width: min(480px, calc(100vw - 800px));
+      min-width: 280px;
+      padding: 16px 20px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-light);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 13px;
+      line-height: 1.7;
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(20px);
+      pointer-events: auto;
+      z-index: 4;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 20px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .hero-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      text-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-title span {
+      display: block;
+      font-size: 0.5em;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-top: 8px;
+    }
+
+    .hero-subtitle {
+      margin: 0;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      font-size: 14px;
+    }
+
+    .tag-list,
+    .stat-grid,
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .tag:hover {
+      border-color: var(--border-gold);
+      color: var(--gold);
+    }
+
+    /* 底部主题切换开关 */
+    .bottom-bar {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 20px;
+      border-radius: var(--radius-xl);
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-lg);
+      backdrop-filter: blur(20px);
+    }
+
+    .theme-switch {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .theme-switch-label {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      font-weight: 500;
+    }
+
+    .theme-switch-track {
+      position: relative;
+      width: 52px;
+      height: 28px;
+      background: var(--bg-tertiary);
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      transition: all 0.3s ease;
+    }
+
+    .theme-switch-track::before {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 20px;
+      height: 20px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      border-radius: 50%;
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    [data-theme="dark"] .theme-switch-track {
+      background: var(--bg-tertiary);
+      border-color: var(--border-accent);
+    }
+
+    [data-theme="dark"] .theme-switch-track::before {
+      transform: translateX(24px);
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    }
+
+    .theme-switch:hover .theme-switch-track {
+      border-color: var(--border-gold);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat-card {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.2s ease;
+    }
+
+    .stat-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+
+    .stat-value {
+      margin-top: 8px;
+      font-size: 32px;
+      font-weight: 700;
+      font-family: var(--font-display);
+      color: var(--text-primary);
+      background: linear-gradient(135deg, var(--text-primary), var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .atlas-card {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .section-title {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .section-text {
+      margin: 0;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      font-size: 13px;
+    }
+
+    .status-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .status-pill.ok {
+      color: #4ade80;
+      border-color: rgba(74, 222, 128, 0.3);
+      background: rgba(74, 222, 128, 0.1);
+    }
+
+    .status-pill.error {
+      color: #f87171;
+      border-color: rgba(248, 113, 113, 0.3);
+      background: rgba(248, 113, 113, 0.1);
+    }
+
+    .status-pill.info {
+      color: var(--gold);
+      border-color: var(--border-gold);
+      background: rgba(212, 168, 83, 0.1);
+    }
+
+    .status-pill.loading::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: currentColor;
+      animation: pulse 1.15s ease-in-out infinite;
+    }
+
+    .search-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .search-input-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .search-input {
+      width: 100%;
+      min-height: 38px;
+      padding: 0 36px 0 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+      transition: all 0.2s ease;
+      box-sizing: border-box;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(212, 168, 83, 0.1);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-tertiary);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .search-hint {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      line-height: 1.5;
+      margin: 0;
+    }
+
+    .search-results {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      max-height: 100px;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-right: 2px;
+    }
+
+    .city-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      box-sizing: border-box;
+    }
+
+    .city-chip:hover {
+      border-color: var(--border-accent);
+      background: var(--bg-hover);
+    }
+
+    .city-chip.is-lit {
+      background: linear-gradient(135deg, rgba(201, 74, 74, 0.2), rgba(201, 74, 74, 0.1));
+      border-color: var(--accent);
+      color: #ffffff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+      font-weight: 600;
+    }
+
+    .action-row {
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-tertiary);
+      color: var(--text-secondary);
+      font-weight: 500;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-light);
+      background: var(--bg-hover);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff;
+      border-color: rgba(201, 74, 74, 0.5);
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 4px 16px rgba(201, 74, 74, 0.4);
+      border-color: var(--accent-light);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--bg-primary);
+      border-color: rgba(212, 168, 83, 0.5);
+      font-weight: 600;
+    }
+
+    .btn-secondary:hover {
+      box-shadow: 0 4px 16px rgba(212, 168, 83, 0.3);
+      border-color: var(--gold-light);
+    }
+
+    .btn-soft {
+      background: var(--bg-secondary);
+    }
+
+    .btn-danger {
+      color: #f87171;
+      border-color: rgba(248, 113, 113, 0.3);
+    }
+
+    .btn-danger:hover {
+      background: rgba(248, 113, 113, 0.1);
+      border-color: rgba(248, 113, 113, 0.5);
+    }
+
+    .btn[disabled] {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .companion-panel {
+      gap: 12px;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-header.compact {
+      gap: 6px;
+    }
+
+    .panel-header.compact .panel-title {
+      font-size: 22px;
+    }
+
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .panel-subtitle {
+      margin: 0;
+      color: var(--text-secondary);
+      line-height: 1.75;
+      font-size: 13px;
+    }
+
+    .ai-preview {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(201, 74, 74, 0.1), rgba(212, 168, 83, 0.08));
+      border: 1px solid var(--border-accent);
+    }
+
+    .ai-preview-title {
+      margin: 0 0 10px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent-light);
+    }
+
+    .ai-preview-text {
+      margin: 0;
+      color: var(--text-secondary);
+      line-height: 1.8;
+      font-size: 13px;
+    }
+
+    .hero-subtitle,
+    .panel-subtitle,
+    .atlas-card,
+    .ai-preview,
+    .map-note {
+      display: none;
+    }
+
+    .ai-result {
+      flex: 1;
+      min-height: 260px;
+      margin-top: 12px;
+      padding: 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .ai-result.is-loading::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(201, 74, 74, 0.1), transparent);
+      transform: translateX(-100%);
+      animation: sweep 1.6s linear infinite;
+      pointer-events: none;
+    }
+
+    .ai-empty {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      font-size: 13px;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .ai-empty strong {
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .ai-section {
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .ai-section:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .ai-section h4 {
+      margin: 0 0 12px;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .ai-section p,
+    .ai-section li {
+      margin: 0;
+      color: var(--text-secondary);
+      line-height: 1.9;
+      font-size: 13px;
+    }
+
+    .ai-section ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .plan-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .plan-form.compact {
+      padding: 12px;
+      gap: 10px;
+    }
+
+    /* 新右侧边栏布局 */
+    .panel-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn-text {
+      min-height: auto;
+      padding: 4px 8px;
+      background: transparent;
+      border: none;
+      color: var(--text-tertiary);
+      font-size: 12px;
+      gap: 4px;
+    }
+
+    .btn-text:hover {
+      color: var(--accent-light);
+      background: rgba(201, 74, 74, 0.1);
+    }
+
+    /* 功能区块 */
+    .companion-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    .result-section {
+      flex: 1;
+      min-height: 200px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .section-header-compact {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .section-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .section-label {
+      flex: 1;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .section-status {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* 旅行画像迷你预览 */
+    .profile-mini {
+      padding: 12px;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .profile-empty {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-tertiary);
+      font-size: 13px;
+    }
+
+    .profile-icon {
+      font-size: 16px;
+      opacity: 0.6;
+    }
+
+    .profile-content {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .profile-tag {
+      padding: 4px 10px;
+      background: rgba(212, 168, 83, 0.15);
+      border: 1px solid rgba(212, 168, 83, 0.3);
+      border-radius: 999px;
+      font-size: 11px;
+      color: var(--gold);
+    }
+
+    .profile-summary {
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    /* 规划表单 */
+    .plan-fields {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .plan-field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .plan-field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .plan-field-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .plan-input,
+    .plan-select {
+      min-height: 38px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .plan-input:focus,
+    .plan-select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.1);
+    }
+
+    /* 风格选择芯片 */
+    .style-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .style-chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .style-chip:hover {
+      border-color: var(--border-gold);
+      color: var(--gold);
+    }
+
+    .style-chip.active {
+      background: rgba(212, 168, 83, 0.2);
+      border-color: var(--gold);
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    /* AI输出区域 */
+    .ai-output {
+      flex: 1;
+      min-height: 150px;
+      max-height: 400px;
+      overflow-y: auto;
+      padding: 12px;
+      background: var(--bg-secondary);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-subtle) transparent;
+    }
+
+    .ai-output::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .ai-output::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .ai-output::-webkit-scrollbar-thumb {
+      border-radius: 999px;
+      background: var(--border-subtle);
+    }
+
+    .ai-output::-webkit-scrollbar-thumb:hover {
+      background: var(--border-light);
+    }
+
+    .ai-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 100%;
+      min-height: 120px;
+      text-align: center;
+      color: var(--text-tertiary);
+    }
+
+    .placeholder-icon {
+      font-size: 24px;
+      opacity: 0.4;
+      margin-bottom: 4px;
+    }
+
+    .ai-placeholder p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .ai-placeholder .placeholder-sub {
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+
+    .btn-full {
+      width: 100%;
+      min-height: 42px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .generate-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      padding: 8px 0;
+    }
+
+    .ai-result-panel {
+      min-height: 280px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-tertiary);
+      overflow-y: auto;
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field-label.narrow {
+      max-width: 80px;
+    }
+
+    /* 状态栏与操作按钮同行 */
+    .status-strip-with-action {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .status-strip-with-action .status-strip {
+      flex: 1;
+      margin: 0;
+    }
+
+    .btn-small {
+      min-height: 32px;
+      padding: 0 14px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .primary-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 14px;
+      border-bottom: 1px dashed var(--border-subtle);
+    }
+
+    .btn-large {
+      min-height: 44px;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-icon {
+      opacity: 0.8;
+      font-size: 12px;
+    }
+
+    .primary-actions.single-row {
+      padding: 16px;
+      border-bottom: none;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .field-label {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+    }
+
+    .compact-input,
+    .compact-select {
+      min-height: 40px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      font-size: 13px;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .compact-input:focus,
+    .compact-select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 168, 83, 0.1);
+    }
+
+    .result-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tag-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .tag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .tag-pill:hover {
+      border-color: var(--border-gold);
+      color: var(--gold);
+    }
+
+    .tag-pill strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .recommend-card,
+    .day-card {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      transition: all 0.2s ease;
+    }
+
+    .recommend-card:hover,
+    .day-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .recommend-card h5,
+    .day-card h5 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(201, 74, 74, 0.1);
+      border: 1px solid rgba(201, 74, 74, 0.2);
+      color: var(--accent-light);
+      font-size: 11px;
+      font-weight: 500;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      min-width: 220px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 13px;
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-lg), var(--shadow-gold);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 20;
+      backdrop-filter: blur(20px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    .celebration-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 12;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .stamp-burst {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      margin-left: -60px;
+      margin-top: -60px;
+      border-radius: 999px;
+      border: 3px solid #d4a853;
+      background: radial-gradient(circle, rgba(212, 168, 83, 0.3), transparent 70%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #d4a853;
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-indent: 0.2em;
+      box-shadow: 0 0 0 10px rgba(212, 168, 83, 0.15), 0 0 50px rgba(212, 168, 83, 0.4), inset 0 0 25px rgba(212, 168, 83, 0.15);
+      animation: stampBurst 1000ms cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+      text-shadow: 0 0 20px rgba(212, 168, 83, 0.8), 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    [data-theme="dark"] .stamp-burst {
+      border-color: #f0d878;
+      background: radial-gradient(circle, rgba(240, 216, 120, 0.35), transparent 70%);
+      color: #f0d878;
+      box-shadow: 0 0 0 10px rgba(240, 216, 120, 0.2), 0 0 50px rgba(240, 216, 120, 0.5), inset 0 0 25px rgba(240, 216, 120, 0.2);
+      text-shadow: 0 0 25px rgba(240, 216, 120, 1), 0 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    /* 自定义滚动条 */
+    .ai-result-panel::-webkit-scrollbar,
+    .panel::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .ai-result-panel::-webkit-scrollbar-track,
+    .panel::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .ai-result-panel::-webkit-scrollbar-thumb,
+    .panel::-webkit-scrollbar-thumb {
+      border-radius: 999px;
+      background: var(--border-subtle);
+    }
+
+    .ai-result-panel::-webkit-scrollbar-thumb:hover,
+    .panel::-webkit-scrollbar-thumb:hover {
+      background: var(--border-light);
+    }
+
+    @keyframes pulse {
+      0%,
+      100% {
+        opacity: 0.4;
+        transform: scale(0.85);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.1);
+      }
+    }
+
+    @keyframes stampBurst {
+      0% {
+        opacity: 0;
+        transform: scale(0.4) rotate(-10deg);
+      }
+
+      35% {
+        opacity: 1;
+        transform: scale(1.05) rotate(-6deg);
+      }
+
+      100% {
+        opacity: 0;
+        transform: scale(1.3) rotate(-6deg);
+      }
+    }
+
+    @keyframes sweep {
+      to {
+        transform: translateX(100%);
+      }
+    }
+
+    @keyframes shimmer {
+      0% {
+        background-position: -200% center;
+      }
+      100% {
+        background-position: 200% center;
+      }
+    }
+
+    /* 响应式 */
+    @media (max-width: 1200px) {
+      .panel {
+        width: 320px;
+      }
+    }
+
+    @media (max-width: 1000px) {
+      .panel {
+        width: 280px;
+        padding: 20px;
+      }
+
+      .map-note {
+        display: none;
+      }
+    }
+
+    @media (max-width: 860px) {
+      html,
+      body {
+        overflow-y: auto;
+      }
+
+      .page-shell {
+        position: relative;
+        height: auto;
+        min-height: 100vh;
+      }
+
+      .panel {
+        position: relative;
+        width: calc(100% - 40px);
+        max-width: none;
+        top: auto;
+        bottom: auto;
+        left: auto;
+        right: auto;
+        margin: 20px;
+        max-height: none;
+      }
+
+      .center-stage {
+        position: relative;
+        height: 50vh;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="particles" id="particles"></div>
+  <div id="chinaMap"></div>
+
+  <div class="page-shell">
+    <aside class="panel left-panel">
+      <div class="panel-header">
+        <div class="eyebrow">Travel Atlas</div>
+        <h1 class="hero-title">足迹寻旅<span>中国</span></h1>
+        <div class="tag-list">
+          <span class="tag">城市足迹</span>
+          <span class="tag">AI 推荐</span>
+          <span class="tag">智能行程</span>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-label">城市</div>
+          <div id="statCities" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">省份</div>
+          <div id="statProvinces" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">进度</div>
+          <div id="statCoverage" class="stat-value">0%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">已点亮</div>
+          <div id="litCount" class="stat-value">0</div>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <div class="search-input-wrapper">
+          <input id="citySearchInput" class="search-input" type="text" placeholder="搜索城市或省份..." />
+          <span class="search-icon">⌕</span>
+        </div>
+        <p id="searchHint" class="search-hint">搜索后点击城市即可点亮</p>
+        <div id="searchResults" class="search-results"></div>
+      </div>
+
+      <div>
+        <div class="status-strip">
+          <span>地图</span>
+          <span id="mapStatusPill" class="status-pill info">地图加载中...</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="center-stage">
+    </main>
+
+    <aside class="panel companion-panel">
+      <!-- 头部：标题 + 重置 -->
+      <div class="panel-header compact">
+        <div class="eyebrow">Travel AI</div>
+        <div class="panel-header-row">
+          <h2 class="panel-title">旅行助手</h2>
+          <button id="btnReset" class="btn btn-text" type="button" title="重置所有足迹">
+            <span>↺</span>
+            重置
+          </button>
+        </div>
+      </div>
+
+      <!-- 区块1：我的旅行画像 -->
+      <div class="companion-section">
+        <div class="section-header-compact">
+          <span class="section-dot" style="background: var(--gold);"></span>
+          <span class="section-label">我的足迹</span>
+          <span id="profileStatus" class="section-status">待生成</span>
+        </div>
+        <div class="profile-mini" id="profileMini">
+          <div class="profile-empty">
+            <span class="profile-icon">✦</span>
+            <span>点亮城市后生成旅行画像</span>
+          </div>
+        </div>
+        <button id="btnAnalyze" class="btn btn-primary btn-full" type="button">
+          生成旅行画像
+        </button>
+      </div>
+
+      <!-- 区块2：智能行程规划 -->
+      <div class="companion-section">
+        <div class="section-header-compact">
+          <span class="section-dot" style="background: var(--accent);"></span>
+          <span class="section-label">行程规划</span>
+          <span id="planStatus" class="section-status">配置中</span>
+        </div>
+
+        <div class="plan-fields">
+          <div class="plan-field">
+            <span class="plan-field-label">出发地</span>
+            <input id="departureCityInput" class="plan-input" type="text" placeholder="从哪出发？" />
+          </div>
+
+          <div class="plan-field-row">
+            <div class="plan-field">
+              <span class="plan-field-label">天数</span>
+              <select id="tripDaysSelect" class="plan-select">
+                <option value="3">3 天</option>
+                <option value="4">4 天</option>
+                <option value="5" selected>5 天</option>
+                <option value="7">7 天</option>
+                <option value="10">10 天</option>
+              </select>
+            </div>
+            <div class="plan-field">
+              <span class="plan-field-label">预算</span>
+              <select id="budgetLevelSelect" class="plan-select">
+                <option value="经济">经济</option>
+                <option value="中等" selected>中等</option>
+                <option value="舒适">舒适</option>
+                <option value="豪华">豪华</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="plan-field">
+            <span class="plan-field-label">旅行风格</span>
+            <div class="style-chips" id="styleChips">
+              <button type="button" class="style-chip active" data-value="平衡型">平衡型</button>
+              <button type="button" class="style-chip" data-value="自然优先">自然优先</button>
+              <button type="button" class="style-chip" data-value="城市漫游">城市漫游</button>
+              <button type="button" class="style-chip" data-value="人文深度">人文深度</button>
+            </div>
+            <input type="hidden" id="travelStyleSelect" value="平衡型" />
+          </div>
+
+          <div class="plan-field">
+            <span class="plan-field-label">特殊需求</span>
+            <input id="constraintsInput" class="plan-input" type="text" placeholder="例如：怕拥挤、想看海、带老人..." />
+          </div>
+        </div>
+
+        <button id="btnGenerateItinerary" class="btn btn-secondary btn-full" type="button">
+          生成行程方案
+        </button>
+      </div>
+
+      <!-- 区块3：AI 输出结果 -->
+      <div class="companion-section result-section">
+        <div class="section-header-compact">
+          <span class="section-dot" style="background: linear-gradient(135deg, var(--gold), var(--accent));"></span>
+          <span class="section-label">AI 建议</span>
+          <span id="aiStatusText" class="section-status">待命中</span>
+        </div>
+        <div class="ai-output" id="aiOutput">
+          <div class="ai-placeholder">
+            <div class="placeholder-icon">◉</div>
+            <p>点击上方按钮生成个性化旅行建议</p>
+            <p class="placeholder-sub">基于你的足迹和偏好智能推荐</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <div id="celebrationLayer" class="celebration-layer"></div>
+
+  <!-- 底部主题切换 -->
+  <div class="bottom-bar">
+    <label class="theme-switch" id="themeToggle" role="button" tabindex="0" aria-label="切换主题">
+      <span class="theme-switch-label">浅色</span>
+      <div class="theme-switch-track"></div>
+      <span class="theme-switch-label">深色</span>
+    </label>
+  </div>
+
+  <script>
+    const REMOTE_CITY_INFO_URL =
+      "https://raw.githubusercontent.com/zhChuXiao/ChinaGeoJson/master/info.json";
+    const REMOTE_CHINA_MAP_URL =
+      "https://cdn.jsdelivr.net/npm/echarts@4.9.0/map/json/china-cities.json";
+    const REMOTE_CHINA_OUTLINE_URL =
+      "https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json";
+    const STORAGE_KEY = "footprint_voyage_china_cities";
+
+    let resolvedAPIBase = null;
+    let resolvedConfig = null;
+    let allCities = [];
+    const cityByCode = {};
+    const adcodeToMapName = {};
+    const mapNameToAdcode = {};
+    let litCityCodes = new Set();
+    let chart = null;
+    let lastAIResult = "";
+    function escapeHTML(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function showToast(message, type = "info", duration = 2200) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.style.border = "1px solid rgba(244, 232, 219, 0.22)";
+      toast.style.boxShadow = "0 14px 26px rgba(39, 37, 32, 0.18)";
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      if (type === "error") {
+        toast.style.background = "rgba(200, 60, 60, 0.95)";
+        toast.style.boxShadow = "0 14px 30px rgba(200, 60, 60, 0.3)";
+        toast.style.color = "#fff";
+      } else if (type === "success") {
+        toast.style.background = "linear-gradient(135deg, rgba(74, 222, 128, 0.95), rgba(34, 197, 94, 0.95))";
+        toast.style.border = "1px solid rgba(74, 222, 128, 0.4)";
+        toast.style.boxShadow = "0 14px 30px rgba(74, 222, 128, 0.25)";
+        toast.style.color = isDark ? "#0f1419" : "#0f1419";
+      } else {
+        toast.style.background = "var(--bg-card)";
+        toast.style.border = "1px solid var(--border-light)";
+        toast.style.boxShadow = "var(--shadow-lg)";
+        toast.style.color = "var(--text-primary)";
+      }
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), duration);
+    }
+
+    function playCityCelebration(adcode) {
+      if (!chart || !cityByCode[adcode]) {
+        return;
+      }
+      const layer = document.getElementById("celebrationLayer");
+      if (!layer) {
+        return;
+      }
+      const city = cityByCode[adcode];
+      const pixel = chart.convertToPixel({ geoIndex: 0 }, [city.lng, city.lat]);
+      if (!pixel || pixel.some((value) => Number.isNaN(value))) {
+        return;
+      }
+
+      const stamp = document.createElement("div");
+      stamp.className = "stamp-burst";
+      stamp.textContent = "已点亮";
+      stamp.style.left = `${pixel[0]}px`;
+      stamp.style.top = `${pixel[1]}px`;
+      layer.appendChild(stamp);
+      window.setTimeout(() => stamp.remove(), 900);
+    }
+
+    function setNarrative() {
+      const narrative = document.getElementById("atlasNarrative");
+      if (!narrative) {
+        return;
+      }
+      const provinceCount = new Set(
+        Array.from(litCityCodes)
+          .map((code) => cityByCode[code]?.province)
+          .filter(Boolean),
+      ).size;
+
+      if (!litCityCodes.size) {
+        narrative.textContent = "你的图鉴还没落下第一枚印章。可以从一座最有记忆的城市开始，把旅程重新铺回地图。";
+        return;
+      }
+
+      narrative.textContent = `你已经收录了 ${litCityCodes.size} 座城市，足迹横跨 ${provinceCount} 个省级区域。地图不再只是清单，而是在逐渐显影的旅行脉络。`;
+    }
+
+    function updateSearchHint(message) {
+      document.getElementById("searchHint").textContent = message;
+    }
+
+    function updateMapStatus(text, type = "ok") {
+      const pill = document.getElementById("mapStatusPill");
+      pill.textContent = text;
+      pill.className = "status-pill";
+      if (type === "loading") {
+        pill.classList.add("info", "loading");
+      } else {
+        pill.classList.add(type);
+      }
+    }
+
+    function setAIStatus(text, type = "info") {
+      const aiStatusText = document.getElementById("aiStatusText");
+      if (aiStatusText) {
+        aiStatusText.textContent = text;
+      }
+    }
+
+    function updatePreviewText() {
+      const preview = document.getElementById("aiPreviewText");
+      if (!preview) {
+        return;
+      }
+      if (lastAIResult) {
+        preview.textContent = "最新一份旅行注解已经生成。你可以继续点亮更多城市，再让 AI 为你重写下一站的旅程建议。";
+      } else if (litCityCodes.size) {
+        preview.textContent = `当前已点亮 ${litCityCodes.size} 座城市，已经可以开始做一次偏好分析。`;
+      } else {
+        preview.textContent = "先在地图或搜索框中点亮你去过的城市，再让 AI 为你写一段旅行偏好注解，并推荐下一段旅程。";
+      }
+    }
+
+    function updateStats() {
+      // 统一使用字符串类型的adcode进行统计
+      const litCodes = Array.from(litCityCodes).map(code => String(code));
+      const provinceCount = new Set(
+        litCodes
+          .map((code) => cityByCode[code]?.province)
+          .filter(Boolean),
+      ).size;
+      const coverage = allCities.length
+        ? `${Math.round((litCodes.length / allCities.length) * 1000) / 10}%`
+        : "0%";
+
+      document.getElementById("statCities").textContent = litCodes.length;
+      document.getElementById("statProvinces").textContent = provinceCount;
+      document.getElementById("statCoverage").textContent = coverage;
+      document.getElementById("litCount").textContent = litCodes.length;
+    }
+
+    function loadFromLocalStorage() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        litCityCodes = new Set();
+        return;
+      }
+      try {
+        const arr = JSON.parse(raw);
+        litCityCodes = new Set(
+          Array.isArray(arr)
+            ? arr.map((item) => String(item.adcode)).filter(Boolean)
+            : [],
+        );
+      } catch (error) {
+        console.error("解析本地存储失败：", error);
+        litCityCodes = new Set();
+      }
+      // 注意：updateStats() 由调用方在 cityByCode 准备好后统一调用
+    }
+
+    function saveToLocalStorage(silent = false) {
+      const payload = Array.from(litCityCodes)
+        .map((code) => cityByCode[code])
+        .filter(Boolean)
+        .map((city) => ({
+          adcode: city.adcode,
+          name: city.name,
+          province: city.province,
+        }));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      if (!silent) {
+        showToast("足迹已保存", "success");
+      }
+      syncVisitedCitiesToBackend(payload).catch((error) => {
+        console.error("同步已访问城市失败：", error);
+      });
+    }
+
+    function getVisitedCityLabelList() {
+      return Array.from(litCityCodes)
+        .map((code) => cityByCode[code])
+        .filter(Boolean)
+        .map((city) => `${city.province}-${city.name}`);
+    }
+
+    function toVisitedCityRecords() {
+      return Array.from(litCityCodes)
+        .map((code) => cityByCode[code])
+        .filter(Boolean)
+        .map((city) => ({
+          city_name: city.name,
+          province_name: city.province,
+          visited_at: null,
+          source: "manual",
+        }));
+    }
+
+    async function syncVisitedCitiesToBackend(records = toVisitedCityRecords()) {
+      try {
+        const apiBase = await resolveAPIBase();
+        await fetch(`${apiBase}/api/visited-cities`, {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ visited_cities: records }),
+        });
+      } catch (error) {
+        console.error("同步已访问城市失败：", error);
+      }
+    }
+
+    async function loadVisitedCitiesFromBackend() {
+      try {
+        const apiBase = await resolveAPIBase();
+        const resp = await fetch(`${apiBase}/api/visited-cities`, {
+          method: "GET",
+          cache: "no-store",
+        });
+        if (!resp.ok) {
+          return;
+        }
+        const data = await resp.json();
+        if (!Array.isArray(data.visited_cities) || !data.visited_cities.length) {
+          return;
+        }
+        litCityCodes = new Set(
+          data.visited_cities
+            .map((item) => {
+              const matched = allCities.find(
+                (city) => city.name === item.city_name && city.province === item.province_name,
+              );
+              return matched ? matched.adcode : null;
+            })
+            .filter(Boolean),
+        );
+        updateStats();
+      } catch (error) {
+        console.error("读取已访问城市失败：", error);
+      }
+    }
+
+    function setCityLitState(adcode, shouldLight) {
+      const codeStr = String(adcode);
+      if (!cityByCode[codeStr]) {
+        return;
+      }
+      if (shouldLight) {
+        litCityCodes.add(codeStr);
+      } else {
+        litCityCodes.delete(codeStr);
+      }
+      updateStats();
+      updateProfileMiniPreview();
+      if (chart) {
+        chart.setOption({
+          geo: {
+            regions: buildGeoRegions(),
+          },
+          series: [
+            { data: buildCityScatterData(true) },
+          ],
+        });
+      }
+      renderSearchResults(document.getElementById("citySearchInput").value);
+      saveToLocalStorage(true);
+    }
+
+    // 简单的足迹预览（未生成AI画像时显示）
+    function updateProfileMiniPreview() {
+      const profileStatus = document.getElementById("profileStatus");
+      const profileMini = document.getElementById("profileMini");
+
+      if (!profileMini || litCityCodes.size === 0) {
+        updateProfileMini(null);
+        return;
+      }
+
+      // 如果已经显示AI画像（有profile-content类），则不更新
+      if (profileMini.querySelector(".profile-content")) {
+        return;
+      }
+
+      // 显示简单的统计预览
+      const cities = Array.from(litCityCodes)
+        .map(code => cityByCode[code])
+        .filter(Boolean);
+      const provinces = [...new Set(cities.map(c => c.province))];
+
+      profileMini.innerHTML = `
+        <div class="profile-content">
+          <div class="profile-summary">已点亮 ${cities.length} 座城市，覆盖 ${provinces.length} 个省份</div>
+          <div class="profile-tags">
+            ${provinces.slice(0, 3).map(p => `<span class="profile-tag">${escapeHTML(p)}</span>`).join("")}
+            ${provinces.length > 3 ? `<span class="profile-tag">+${provinces.length - 3}</span>` : ""}
+          </div>
+        </div>
+      `;
+      profileStatus.textContent = "足迹更新";
+    }
+
+    // 使用XHR检测后端（更可靠的超时控制）
+    function checkBackend(url, timeout = 2000) {
+      return new Promise((resolve) => {
+        const xhr = new XMLHttpRequest();
+        xhr.timeout = timeout;
+        xhr.onreadystatechange = function() {
+          if (xhr.readyState === 4) {
+            if (xhr.status === 200) {
+              try {
+                const schema = JSON.parse(xhr.responseText);
+                const hasEndpoints = Boolean(
+                  schema?.paths?.["/api/profile/refresh"]?.post &&
+                  schema?.paths?.["/api/recommendations/generate"]?.post,
+                );
+                resolve(hasEndpoints ? url : null);
+              } catch (e) {
+                resolve(null);
+              }
+            } else {
+              resolve(null);
+            }
+          }
+        };
+        xhr.ontimeout = () => resolve(null);
+        xhr.onerror = () => resolve(null);
+        xhr.open("GET", `${url}/openapi.json`, true);
+        xhr.send();
+      });
+    }
+
+    // 使用 XMLHttpRequest 的 POST 请求（更可靠）
+    function postJSON(url, data, timeout = 60000) {
+      return new Promise((resolve, reject) => {
+        const xhr = new XMLHttpRequest();
+        xhr.timeout = timeout;
+        xhr.open("POST", url, true);
+        xhr.setRequestHeader("Content-Type", "application/json");
+
+        xhr.onreadystatechange = function() {
+          if (xhr.readyState === 4) {
+            if (xhr.status >= 200 && xhr.status < 300) {
+              try {
+                const response = {
+                  ok: true,
+                  status: xhr.status,
+                  json: () => Promise.resolve(JSON.parse(xhr.responseText)),
+                };
+                resolve(response);
+              } catch (e) {
+                reject(new Error("解析响应失败"));
+              }
+            } else {
+              reject(new Error(`HTTP ${xhr.status}: ${xhr.statusText}`));
+            }
+          }
+        };
+
+        xhr.ontimeout = () => reject(new Error("请求超时"));
+        xhr.onerror = () => reject(new Error("网络请求失败"));
+        xhr.send(JSON.stringify(data));
+      });
+    }
+
+    async function resolveAPIBase() {
+      if (resolvedAPIBase) {
+        return resolvedAPIBase;
+      }
+
+      // 简化的端口检测，只检测最常用的几个
+      const candidates = [
+        `http://${window.location.hostname}:18080`,
+        "http://localhost:18080",
+        "http://127.0.0.1:18080",
+        `http://${window.location.hostname}:8000`,
+        "http://localhost:8000",
+      ];
+
+      for (const url of candidates) {
+        const result = await checkBackend(url, 1500);
+        if (result) {
+          resolvedAPIBase = result;
+          console.log("找到后端:", result);
+          return resolvedAPIBase;
+        }
+      }
+
+      throw new Error("未找到后端服务，请先启动 FastAPI 服务 (端口 18080)");
+    }
+
+    async function getRuntimeConfig() {
+      if (resolvedConfig) {
+        return resolvedConfig;
+      }
+      const apiBase = await resolveAPIBase();
+      const resp = await fetch(`${apiBase}/api/config`, {
+        method: "GET",
+        cache: "no-store",
+      });
+      if (!resp.ok) {
+        throw new Error("无法读取运行时配置。");
+      }
+      resolvedConfig = await resp.json();
+      return resolvedConfig;
+    }
+
+    async function fetchJSONWithFallback(primaryUrl, fallbackUrl) {
+      try {
+        const primaryResp = await fetch(primaryUrl, { cache: "force-cache" });
+        if (!primaryResp.ok) {
+          throw new Error(`主资源返回 ${primaryResp.status}`);
+        }
+        return await primaryResp.json();
+      } catch (primaryError) {
+        const fallbackResp = await fetch(fallbackUrl, { cache: "force-cache" });
+        if (!fallbackResp.ok) {
+          throw new Error(`资源加载失败：${primaryError}`);
+        }
+        return await fallbackResp.json();
+      }
+    }
+
+    async function loadCityInfo() {
+      let data;
+      try {
+        const config = await getRuntimeConfig();
+        const apiBase = await resolveAPIBase();
+        data = await fetchJSONWithFallback(
+          `${apiBase}${config.asset_endpoints.city_info}`,
+          REMOTE_CITY_INFO_URL,
+        );
+      } catch (error) {
+        data = await fetchJSONWithFallback(REMOTE_CITY_INFO_URL, REMOTE_CITY_INFO_URL);
+      }
+
+      const chinaNode = data["100000"];
+      if (!chinaNode || !Array.isArray(chinaNode.children)) {
+        throw new Error("城市信息数据结构异常。");
+      }
+
+      const directCityNames = [
+        "北京市",
+        "天津市",
+        "上海市",
+        "重庆市",
+        "香港特别行政区",
+        "澳门特别行政区",
+      ];
+
+      const parsedCities = [];
+      for (const provRef of chinaNode.children) {
+        const provAdcode = String(provRef.adcode);
+        const provName = provRef.name;
+        const provNode = data[provAdcode];
+        if (!provNode) continue;
+
+        if (directCityNames.includes(provName) && provRef.center?.length === 2) {
+          parsedCities.push({
+            adcode: provAdcode,
+            name: provName,
+            province: provName,
+            lng: Number(provRef.center[0]),
+            lat: Number(provRef.center[1]),
+          });
+        }
+
+        if (Array.isArray(provNode.children)) {
+          for (const city of provNode.children) {
+            if (!city.center || city.center.length !== 2) continue;
+            parsedCities.push({
+              adcode: String(city.adcode),
+              name: city.name,
+              province: provName,
+              lng: Number(city.center[0]),
+              lat: Number(city.center[1]),
+            });
+          }
+        }
+      }
+
+      if (!parsedCities.length) {
+        throw new Error("未能解析地级市数据。");
+      }
+
+      allCities = parsedCities;
+      Object.keys(cityByCode).forEach((key) => delete cityByCode[key]);
+      parsedCities.forEach((city) => {
+        // 统一使用字符串adcode作为key
+        const codeStr = String(city.adcode);
+        cityByCode[codeStr] = { ...city, adcode: codeStr };
+      });
+    }
+
+    async function loadChinaGeoJSON() {
+      let geoJSON;
+      try {
+        const config = await getRuntimeConfig();
+        const apiBase = await resolveAPIBase();
+        geoJSON = await fetchJSONWithFallback(
+          `${apiBase}${config.asset_endpoints.china_map}`,
+          REMOTE_CHINA_MAP_URL,
+        );
+      } catch (error) {
+        geoJSON = await fetchJSONWithFallback(REMOTE_CHINA_MAP_URL, REMOTE_CHINA_MAP_URL);
+      }
+      Object.keys(adcodeToMapName).forEach((key) => delete adcodeToMapName[key]);
+      Object.keys(mapNameToAdcode).forEach((key) => delete mapNameToAdcode[key]);
+      geoJSON.features.forEach((feature) => {
+        const adcode = String(feature.id || feature.properties?.id || feature.properties?.adcode || "");
+        const mapName = feature.properties?.name;
+        if (!adcode || !mapName) {
+          return;
+        }
+        adcodeToMapName[adcode] = mapName;
+        mapNameToAdcode[mapName] = adcode;
+      });
+      return geoJSON;
+    }
+
+    function buildGeoRegions() {
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      return allCities.map((city) => {
+        const mapName =
+          adcodeToMapName[city.adcode] ||
+          city.name.replace(/(市|区|特别行政区)$/, "");
+        const isLit = litCityCodes.has(city.adcode);
+
+        return {
+          name: mapName,
+          itemStyle: {
+            areaColor: isLit ? "#c94a4a" : (isDark ? "#252b3d" : "#d4c9b8"),
+            borderColor: isLit ? "#e85a5a" : (isDark ? "rgba(255, 255, 255, 0.1)" : "rgba(0, 0, 0, 0.1)"),
+            borderWidth: 1,
+          },
+          emphasis: {
+            itemStyle: {
+              areaColor: isLit ? "#d45a5a" : (isDark ? "#3d4758" : "#c4b8a5"),
+            },
+          },
+          select: {
+            itemStyle: {
+              areaColor: isLit ? "#e85a5a" : (isDark ? "#4d5768" : "#b8a99a"),
+            },
+          },
+        };
+      });
+    }
+
+    function buildCityScatterData(shouldBeLit) {
+      return allCities
+        .filter((city) => litCityCodes.has(city.adcode) === shouldBeLit)
+        .map((city) => {
+          const isLit = litCityCodes.has(city.adcode);
+          return {
+            name: city.name,
+            value: [city.lng, city.lat, isLit ? 1 : 0],
+            adcode: city.adcode,
+            province: city.province,
+          };
+        });
+    }
+
+    function findNearestCityAdcode(offsetX, offsetY, maxDistance = 14) {
+      if (!chart || !allCities.length) {
+        return null;
+      }
+
+      let matchedAdcode = null;
+      let minDistance = Infinity;
+
+      allCities.forEach((city) => {
+        const pixel = chart.convertToPixel({ geoIndex: 0 }, [city.lng, city.lat]);
+        if (!pixel || pixel.some((value) => Number.isNaN(value))) {
+          return;
+        }
+
+        const dx = pixel[0] - offsetX;
+        const dy = pixel[1] - offsetY;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+        if (distance < minDistance && distance <= maxDistance) {
+          minDistance = distance;
+          matchedAdcode = city.adcode;
+        }
+      });
+
+      return matchedAdcode;
+    }
+
+    function renderMap() {
+      const container = document.getElementById("chinaMap");
+      if (!chart) {
+        chart = echarts.init(container);
+        // 使用更健壮的resize处理，带防抖
+        let resizeTimer = null;
+        window.addEventListener("resize", () => {
+          if (!chart) return;
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(() => {
+            if (chart && container && container.offsetWidth > 0 && container.offsetHeight > 0) {
+              chart.resize();
+            }
+          }, 100);
+        });
+      }
+
+      chart.setOption({
+        backgroundColor: "transparent",
+        animation: true,
+        animationDuration: 260,
+        tooltip: {
+          trigger: "item",
+          backgroundColor: "rgba(255, 253, 250, 0.95)",
+          borderColor: "rgba(0, 0, 0, 0.08)",
+          borderWidth: 1,
+          textStyle: {
+            color: "#2c2416",
+            fontSize: 12,
+          },
+          extraCssText: "box-shadow: 0 12px 24px rgba(0,0,0,0.15); border-radius: 12px;",
+          formatter: function (params) {
+            if (!params.data) {
+              return escapeHTML(params.name);
+            }
+            const isLit = litCityCodes.has(String(params.data.adcode));
+            return `
+              <div style="min-width:150px">
+                <strong style="color:#b8860b">${escapeHTML(params.data.province)} · ${escapeHTML(params.data.name)}</strong><br />
+                <span style="color:${isLit ? '#d4a853' : '#6b7280'}">${isLit ? "已点亮 ★" : "未探索"}</span>
+              </div>
+            `;
+          },
+        },
+        geo: {
+          map: "china_cities",
+          roam: true,
+          zoom: 1.08,
+          left: "center",
+          top: "middle",
+          layoutCenter: ["50%", "52%"],
+          layoutSize: "114%",
+          regions: buildGeoRegions(),
+          itemStyle: {
+            areaColor: "#d4c9b8",
+            borderColor: "rgba(0, 0, 0, 0.15)",
+            borderWidth: 1,
+          },
+          emphasis: {
+            label: {
+              show: false,
+            },
+            itemStyle: {
+              areaColor: "#c4b8a5",
+            },
+          },
+          select: {
+            itemStyle: {
+              areaColor: "#b8a99a",
+            },
+            label: {
+              show: true,
+              color: "#2c2416",
+            },
+          },
+        },
+        series: [
+          {
+            name: "已点亮城市",
+            type: "effectScatter",
+            coordinateSystem: "geo",
+            symbolSize: 12,
+            symbol: "circle",
+            // 优化：大数据量模式
+            large: true,
+            largeThreshold: 100,
+            // 优化：减少动画频率
+            showEffectOn: "render",
+            rippleEffect: {
+              period: 4,
+              scale: 2.5,
+              brushType: "stroke",
+              color: "#c94a4a",
+            },
+            // 优化：渐进渲染
+            progressive: 500,
+            progressiveThreshold: 1000,
+            // 优化：禁用数据分组，提升交互响应
+            hoverAnimation: false,
+            itemStyle: {
+              color: "#c94a4a",
+              shadowBlur: 8,
+              shadowColor: "rgba(201, 74, 74, 0.4)",
+              borderColor: "#fff",
+              borderWidth: 1,
+              opacity: 0.9,
+            },
+            emphasis: {
+              scale: 1.3,
+              itemStyle: {
+                color: "#e85a5a",
+                shadowBlur: 15,
+                shadowColor: "rgba(232, 90, 90, 0.6)",
+                borderWidth: 2,
+              },
+            },
+            data: buildCityScatterData(true),
+          },
+        ],
+      });
+
+      chart.off("click");
+      chart.on("click", function (params) {
+        const adcode =
+          params.data?.adcode ||
+          mapNameToAdcode[params.name] ||
+          findNearestCityAdcode(params.event?.offsetX, params.event?.offsetY);
+        if (adcode) {
+          const nextState = !litCityCodes.has(adcode);
+          setCityLitState(adcode, nextState);
+          if (nextState) {
+            playCityCelebration(adcode);
+          }
+        }
+      });
+
+    }
+
+    function renderSearchResults(keyword) {
+      const container = document.getElementById("searchResults");
+      if (!allCities.length) {
+        container.innerHTML = "";
+        return;
+      }
+
+      const query = keyword.trim().toLowerCase();
+      const results = (
+        query
+          ? allCities.filter((city) => {
+            const haystack = `${city.province}${city.name}${city.adcode}`.toLowerCase();
+            return haystack.includes(query);
+          })
+          : Array.from(litCityCodes)
+            .map((code) => cityByCode[code])
+            .filter(Boolean)
+      ).slice(0, 12);
+
+      if (!results.length) {
+        container.innerHTML = '<span class="search-hint">没有找到匹配城市，换个关键词试试。</span>';
+        return;
+      }
+
+      container.innerHTML = results.map((city) => `
+        <button type="button" class="city-chip ${litCityCodes.has(city.adcode) ? "is-lit" : ""}" data-adcode="${city.adcode}">
+          ${escapeHTML(city.province)} · ${escapeHTML(city.name)}
+        </button>
+      `).join("");
+
+      container.querySelectorAll("[data-adcode]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const adcode = button.getAttribute("data-adcode");
+          const nextState = !litCityCodes.has(adcode);
+          setCityLitState(adcode, nextState);
+        });
+      });
+    }
+
+    function renderTagPills(tags) {
+      return `
+        <div class="tag-cloud">
+          ${tags.map((tag) => `
+            <span class="tag-pill">
+              <strong>${escapeHTML(tag.name)}</strong>
+              <span>${escapeHTML(String(tag.score))}</span>
+            </span>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function updateProfileMini(profile) {
+      const profileMini = document.getElementById("profileMini");
+      const profileStatus = document.getElementById("profileStatus");
+
+      if (!profile) {
+        profileMini.innerHTML = `
+          <div class="profile-empty">
+            <span class="profile-icon">✦</span>
+            <span>点亮城市后生成旅行画像</span>
+          </div>
+        `;
+        profileStatus.textContent = "待生成";
+        return;
+      }
+
+      const interests = (profile.interests || []).slice(0, 3).map(i => i.name);
+      profileMini.innerHTML = `
+        <div class="profile-content">
+          <div class="profile-summary">${escapeHTML(profile.summary.slice(0, 60))}${profile.summary.length > 60 ? '...' : ''}</div>
+          <div class="profile-tags">
+            ${interests.map(tag => `<span class="profile-tag">${escapeHTML(tag)}</span>`).join("")}
+          </div>
+        </div>
+      `;
+      profileStatus.textContent = "已生成";
+    }
+
+    function renderPhase1Results(profile, recommendations) {
+      const aiOutput = document.getElementById("aiOutput");
+      aiOutput.innerHTML = `
+        <div class="result-stack">
+          <section class="ai-section">
+            <h4>旅行画像</h4>
+            <p>${escapeHTML(profile.summary)}</p>
+            ${renderTagPills(profile.interests || [])}
+            ${renderTagPills(profile.style_traits || [])}
+          </section>
+
+          <section class="ai-section">
+            <h4>推荐摘要</h4>
+            <p>${escapeHTML(recommendations.summary)}</p>
+          </section>
+
+          <section class="ai-section">
+            <h4>推荐城市</h4>
+            <div class="result-stack">
+              ${(recommendations.recommendations || []).map((item) => `
+                <article class="recommend-card">
+                  <h5>${escapeHTML(item.city)} · ${escapeHTML(item.province)}</h5>
+                  <div class="meta-row">
+                    <span class="meta-chip">匹配 ${escapeHTML(String(item.match_score))}</span>
+                    <span class="meta-chip">${escapeHTML(item.best_season)}</span>
+                    <span class="meta-chip">${escapeHTML(String(item.suggested_days))} 天</span>
+                    <span class="meta-chip">${escapeHTML(item.budget_level)}</span>
+                  </div>
+                  <p>${escapeHTML(item.reason)}</p>
+                  <div class="tag-cloud">
+                    ${(item.highlights || []).map((highlight) => `
+                      <span class="tag-pill">${escapeHTML(highlight)}</span>
+                    `).join("")}
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+          </section>
+
+          <section class="ai-section">
+            <h4>探索盲区</h4>
+            <div class="tag-cloud">
+              ${(profile.blind_spots || []).map((item) => `<span class="tag-pill">${escapeHTML(item)}</span>`).join("")}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderItineraryResult(itinerary) {
+      const aiOutput = document.getElementById("aiOutput");
+      aiOutput.innerHTML = `
+        <div class="result-stack">
+          <section class="ai-section">
+            <h4>${escapeHTML(itinerary.title)}</h4>
+            <p>${escapeHTML(itinerary.overview)}</p>
+            <div class="meta-row">
+              <span class="meta-chip">${escapeHTML(itinerary.best_for)}</span>
+              <span class="meta-chip">${escapeHTML(itinerary.estimated_budget)}</span>
+            </div>
+            <div class="tag-cloud">
+              ${(itinerary.route_cities || []).map((city) => `<span class="tag-pill">${escapeHTML(city)}</span>`).join("")}
+            </div>
+          </section>
+          <section class="ai-section">
+            <h4>每日安排</h4>
+            <div class="result-stack">
+              ${(itinerary.days || []).map((day) => `
+                <article class="day-card">
+                  <h5>Day ${escapeHTML(String(day.day))} · ${escapeHTML(day.city)}</h5>
+                  <div class="meta-row">
+                    <span class="meta-chip">${escapeHTML(day.theme)}</span>
+                    <span class="meta-chip">${escapeHTML(day.stay_area)}</span>
+                  </div>
+                  <ul>
+                    ${(day.plan || []).map((item) => `<li>${escapeHTML(item)}</li>`).join("")}
+                  </ul>
+                  <p>${escapeHTML(day.transport_hint)}</p>
+                </article>
+              `).join("")}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function formatAIResult(text) {
+      const blocks = text
+        .split(/\n\s*\n/)
+        .map((item) => item.trim())
+        .filter(Boolean);
+
+      if (!blocks.length) {
+        return `<div class="ai-empty"><span>${escapeHTML(text || "未收到有效结果。")}</span></div>`;
+      }
+
+      return blocks.map((block) => {
+        const lines = block
+          .split("\n")
+          .map((line) => line.trim())
+          .filter(Boolean);
+        const heading = escapeHTML(lines[0]);
+        const bulletLines = lines.slice(1).filter((line) => /^[-•]/.test(line));
+        const paragraphLines = lines.slice(1).filter((line) => !/^[-•]/.test(line));
+
+        return `
+          <section class="ai-section">
+            <h4>${heading}</h4>
+            ${paragraphLines.length ? paragraphLines.map((line) => `<p>${escapeHTML(line)}</p>`).join("") : ""}
+            ${bulletLines.length ? `<ul>${bulletLines.map((line) => `<li>${escapeHTML(line.replace(/^[-•]\s*/, ""))}</li>`).join("")}</ul>` : ""}
+          </section>
+        `;
+      }).join("");
+    }
+
+    function setAIResult(text) {
+      const aiResult = document.getElementById("aiResult");
+      aiResult.innerHTML = formatAIResult(text);
+    }
+
+    async function triggerAIAnalysis(mode) {
+      const visitedList = getVisitedCityLabelList();
+      console.log("触发AI分析, 已点亮城市:", visitedList);
+      if (!visitedList.length) {
+        showToast("请先点亮至少一座城市。", "error", 2400);
+        return;
+      }
+
+      const btnAnalyze = document.getElementById("btnAnalyze");
+      const itineraryButton = document.getElementById("btnGenerateItinerary");
+      btnAnalyze.disabled = true;
+      if (itineraryButton) {
+        itineraryButton.disabled = true;
+      }
+      setAIStatus("生成中...", "loading");
+
+      const aiOutput = document.getElementById("aiOutput");
+      aiOutput.innerHTML = `
+        <div class="ai-placeholder">
+          <div class="placeholder-icon">◉</div>
+          <p>正在生成旅行画像与推荐...</p>
+          <p class="placeholder-sub">系统会基于你已点亮的城市生成结构化结果</p>
+        </div>
+      `;
+
+      try {
+        console.log("开始查找后端服务...");
+        const apiBase = await resolveAPIBase();
+        console.log("找到后端:", apiBase);
+        console.log("开始请求 API...");
+
+        const [profileResp, recommendationResp] = await Promise.all([
+          postJSON(`${apiBase}/api/profile/refresh`, {
+            visited_cities: visitedList,
+          }),
+          postJSON(`${apiBase}/api/recommendations/generate`, {
+            visited_cities: visitedList,
+            top_k: 4,
+          }),
+        ]);
+
+        if (!profileResp.ok || !recommendationResp.ok) {
+          let detail = "结构化结果生成失败。";
+          const firstError = !profileResp.ok ? profileResp : recommendationResp;
+          try {
+            const errorData = await firstError.json();
+            if (errorData?.detail) {
+              detail = errorData.detail;
+            }
+          } catch (error) {
+            // ignore
+          }
+          throw new Error(detail);
+        }
+
+        console.log("API响应成功，解析数据...");
+        const profile = await profileResp.json();
+        const recommendations = await recommendationResp.json();
+        console.log("数据解析完成");
+        renderPhase1Results(profile, recommendations);
+        updateProfileMini(profile);
+        setAIStatus("已生成", "ok");
+        showToast("旅行画像与推荐已更新", "success");
+      } catch (error) {
+        console.error("AI调用失败:", error);
+        aiOutput.innerHTML = `
+          <div class="ai-placeholder">
+            <div class="placeholder-icon" style="color: var(--accent)">✕</div>
+            <p>AI 调用失败</p>
+            <p class="placeholder-sub">${escapeHTML(String(error))}</p>
+          </div>
+        `;
+        setAIStatus("失败", "error");
+        showToast(String(error), "error", 5000);
+      } finally {
+        btnAnalyze.disabled = false;
+        if (itineraryButton) {
+          itineraryButton.disabled = false;
+        }
+      }
+    }
+
+    async function triggerItineraryGeneration() {
+      const visitedList = getVisitedCityLabelList();
+      if (!visitedList.length) {
+        showToast("请先点亮至少一座城市。", "error", 2400);
+        return;
+      }
+
+      const departureCity = document.getElementById("departureCityInput").value.trim() || "上海";
+      const tripLengthDays = Number(document.getElementById("tripDaysSelect").value || 5);
+      const budgetLevel = document.getElementById("budgetLevelSelect").value;
+      const travelStyle = document.getElementById("travelStyleSelect").value;
+      const constraints = document.getElementById("constraintsInput").value
+        .split(/[、,，]/)
+        .map((item) => item.trim())
+        .filter(Boolean);
+
+      const btnAnalyze = document.getElementById("btnAnalyze");
+      const button = document.getElementById("btnGenerateItinerary");
+      if (button) {
+        button.disabled = true;
+      }
+      if (btnAnalyze) {
+        btnAnalyze.disabled = true;
+      }
+      setAIStatus("生成中...", "loading");
+
+      const aiOutput = document.getElementById("aiOutput");
+      aiOutput.innerHTML = `
+        <div class="ai-placeholder">
+          <div class="placeholder-icon">◉</div>
+          <p>正在生成行程方案...</p>
+          <p class="placeholder-sub">系统会结合你当前足迹和输入条件规划路线</p>
+        </div>
+      `;
+
+      try {
+        console.log("开始生成行程...");
+        const apiBase = await resolveAPIBase();
+        console.log("找到后端:", apiBase);
+        console.log("请求行程生成 API...");
+
+        const resp = await postJSON(`${apiBase}/api/itineraries/generate`, {
+          visited_cities: visitedList,
+          departure_city: departureCity,
+          trip_length_days: tripLengthDays,
+          budget_level: budgetLevel,
+          season: "全年",
+          travel_style: travelStyle,
+          constraints,
+        }, 60000);
+
+        console.log("行程生成响应状态:", resp.status);
+        const itinerary = await resp.json();
+        renderItineraryResult(itinerary);
+        setAIStatus("已生成", "ok");
+        showToast("行程方案已生成", "success");
+      } catch (error) {
+        console.error(error);
+        aiOutput.innerHTML = `
+          <div class="ai-placeholder">
+            <div class="placeholder-icon" style="color: var(--accent)">✕</div>
+            <p>AI 调用失败</p>
+            <p class="placeholder-sub">${escapeHTML(String(error))}</p>
+          </div>
+        `;
+        setAIStatus("失败", "error");
+        showToast(String(error), "error", 3200);
+      } finally {
+        if (button) {
+          button.disabled = false;
+        }
+        if (btnAnalyze) {
+          btnAnalyze.disabled = false;
+        }
+      }
+    }
+
+    function bindButtons() {
+      const btnReset = document.getElementById("btnReset");
+      const btnAnalyze = document.getElementById("btnAnalyze");
+      const btnGenerateItinerary = document.getElementById("btnGenerateItinerary");
+      const citySearchInput = document.getElementById("citySearchInput");
+      const themeToggle = document.getElementById("themeToggle");
+
+      // 主题切换
+      if (themeToggle) {
+        themeToggle.addEventListener("click", toggleTheme);
+        themeToggle.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            toggleTheme();
+          }
+        });
+      }
+
+      // 重置足迹
+      if (btnReset) {
+        btnReset.addEventListener("click", () => {
+          if (!allCities.length) {
+            showToast("地图尚未加载完成。", "error");
+            return;
+          }
+          if (!confirm("确认要重置所有城市足迹吗？")) {
+            return;
+          }
+          litCityCodes = new Set();
+          updateStats();
+          localStorage.removeItem(STORAGE_KEY);
+          syncVisitedCitiesToBackend([]);
+          if (chart) {
+            chart.setOption({
+              geo: { regions: buildGeoRegions() },
+              series: [{ data: buildCityScatterData(true) }],
+            });
+          }
+          renderSearchResults(citySearchInput.value);
+          lastAIResult = "";
+          updateProfileMini();
+          setAIStatus("待命中", "info");
+          document.getElementById("aiOutput").innerHTML = `
+            <div class="ai-placeholder">
+              <div class="placeholder-icon">◉</div>
+              <p>点击上方按钮生成个性化旅行建议</p>
+              <p class="placeholder-sub">基于你的足迹和偏好智能推荐</p>
+            </div>
+          `;
+          showToast("足迹已重置", "success");
+        });
+      }
+
+      // AI分析按钮
+      if (btnAnalyze) {
+        btnAnalyze.addEventListener("click", () => triggerAIAnalysis("analyze"));
+      }
+
+      // 行程生成按钮
+      if (btnGenerateItinerary) {
+        btnGenerateItinerary.addEventListener("click", () => triggerItineraryGeneration());
+      }
+
+      // 城市搜索
+      citySearchInput.addEventListener("input", (event) => {
+        renderSearchResults(event.target.value);
+      });
+
+      // 风格芯片选择
+      document.querySelectorAll('.style-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.style-chip').forEach(c => c.classList.remove('active'));
+          chip.classList.add('active');
+          document.getElementById('travelStyleSelect').value = chip.dataset.value;
+        });
+      });
+    }
+
+    async function initMapAndData() {
+      try {
+        updateMapStatus("地图加载中...", "loading");
+        // 先加载城市数据，再加载本地存储的足迹
+        await loadCityInfo();
+        loadFromLocalStorage();
+        await loadVisitedCitiesFromBackend();
+        const chinaGeoJSON = await loadChinaGeoJSON();
+        echarts.registerMap("china_cities", chinaGeoJSON);
+        renderMap();
+        updateMapStatus("地图已就绪", "ok");
+        updateSearchHint("输入城市名称或省份，快速点亮你的足迹。");
+        renderSearchResults("");
+        // 城市数据加载完成后，重新计算统计
+        updateStats();
+        updateProfileMiniPreview();
+      } catch (error) {
+        console.error(error);
+        updateMapStatus("地图加载失败", "error");
+        updateSearchHint("地图加载失败，搜索功能暂不可用。");
+        showToast(String(error), "error", 3200);
+      }
+    }
+
+    // 主题管理
+    const THEME_KEY = "smartjourneymap_theme";
+
+    function initTheme() {
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      const theme = savedTheme || (prefersDark ? "dark" : "light");
+      setTheme(theme);
+    }
+
+    function setTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem(THEME_KEY, theme);
+      updateMapTheme();
+    }
+
+    function toggleTheme() {
+      const currentTheme = document.documentElement.getAttribute("data-theme");
+      const newTheme = currentTheme === "dark" ? "light" : "dark";
+      setTheme(newTheme);
+    }
+
+    function updateMapTheme() {
+      if (!chart) return;
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      chart.setOption({
+        geo: {
+          itemStyle: {
+            areaColor: isDark ? "#252b3d" : "#d4c9b8",
+            borderColor: isDark ? "rgba(255, 255, 255, 0.1)" : "rgba(0, 0, 0, 0.15)",
+          },
+          emphasis: {
+            label: {
+              color: isDark ? "#f0f0f0" : "#2c2416",
+              backgroundColor: isDark ? "rgba(26, 31, 46, 0.9)" : "rgba(255, 253, 250, 0.9)",
+            },
+            itemStyle: {
+              areaColor: isDark ? "#3d4758" : "#c4b8a5",
+            },
+          },
+        },
+        tooltip: {
+          backgroundColor: isDark ? "rgba(26, 31, 46, 0.95)" : "rgba(255, 253, 250, 0.95)",
+          borderColor: isDark ? "rgba(255, 255, 255, 0.1)" : "rgba(0, 0, 0, 0.08)",
+          textStyle: {
+            color: isDark ? "#f0f0f0" : "#2c2416",
+          },
+        },
+      });
+    }
+
+    (function bootstrap() {
+      initTheme();
+      createParticles();
+      bindButtons();
+      initMapAndData();
+    })();
+
+    // 创建粒子效果
+    function createParticles() {
+      const container = document.getElementById('particles');
+      if (!container) return;
+
+      const particleCount = 30;
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 15 + 's';
+        particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+        const size = Math.random() * 2 + 1;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        particle.style.opacity = Math.random() * 0.5 + 0.2;
+        container.appendChild(particle);
+      }
+    }
+  </script>
+</body>
+
+</html>
